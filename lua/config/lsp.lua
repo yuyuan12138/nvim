@@ -40,7 +40,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next error")
 
     if client and client:supports_method("textDocument/completion") then
-      vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
+      vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = false })
+      vim.keymap.set("i", "<C-Space>", function() 
+	      vim.lsp.completion.get()
+	end, { buffer = bufnr, desc = "Trigger LSP completion" })
     end
   end,
 })
